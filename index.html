@@ -71,7 +71,7 @@
     .news .date { flex: none; width: 78px; color: var(--muted); font-size: 13.5px; padding-top: 1px; }
 
     /* ===== Publications ===== */
-    .pub { display: flex; gap: 20px; margin-bottom: 24px; align-items: flex-start; }
+    .pub { display: flex; gap: 20px; margin-bottom: 20px; align-items: flex-start; }
     .pub .thumb {
       width: 200px; flex: none; aspect-ratio: 16 / 10;
       object-fit: cover; border-radius: 4px;
@@ -86,16 +86,6 @@
     .pub .authors, .pub .venue, .pub .plinks { font-size: 14px; }
     .pub .desc { font-size: 13.5px; color: #555; margin: 6px 0 0; }
 
-    /* ===== Research in Action ===== */
-    .works { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .work .thumb {
-      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
-      border-radius: 4px; border: 1px solid var(--line); background: var(--soft);
-    }
-    .work .cap { font-size: 13.5px; margin-top: 6px; }
-    .work .cap b { display: block; font-size: 14.5px; }
-    .work .cap span { color: var(--muted); }
-
     /* ===== Experience / Education ===== */
     .exp { list-style: none; margin: 0; padding: 0; }
     .exp li { margin-bottom: 18px; }
@@ -104,6 +94,17 @@
     .exp .when { flex: none; color: var(--muted); font-size: 13.5px; }
     .exp .role { font-size: 14px; }
     .exp .what { font-size: 13.5px; color: #555; margin: 2px 0 0; }
+
+    /* 연구 항목 안의 사진 + 캡션 (사진 크기는 height 숫자로 조절) */
+    .exp .pics { display: flex; flex-wrap: nowrap; gap: 14px; margin: 10px 0; align-items: flex-start; }
+    .exp .pics figure { margin: 0; flex: 0 1 auto; min-width: 0; }
+    .exp .pics .row { display: flex; gap: 4px; }
+    .exp .pics img {
+      height: 190px; width: auto; max-width: 100%; min-width: 0; display: block; object-fit: cover;
+      border-radius: 4px; border: 1px solid var(--line);
+    }
+    .exp .pics figcaption { width: 0; min-width: 100%; margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+    .exp .pics figcaption b { display: block; font-size: 13.5px; color: var(--text); }
 
     footer {
       border-top: 1px solid var(--line); margin-top: 20px;
@@ -114,11 +115,11 @@
     @media (max-width: 720px) {
       nav .inner, .wrap { padding-left: 16px; padding-right: 16px; }
       .hero { flex-direction: column-reverse; gap: 18px; padding-top: 24px; }
-      .photo { width: 140px; height: 168px; }
+      .photo { width: 170px; height: 204px; }
       .pub { flex-direction: column; gap: 10px; }
       .pub .thumb { width: 100%; }
-      .works { grid-template-columns: 1fr; }
       .exp .head { flex-direction: column; gap: 0; }
+      .exp .pics { flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -126,12 +127,10 @@
 
 <nav>
   <div class="inner">
-    <a href="#news">News</a>
     <a href="#publications">Publications</a>
-    <a href="#gallery">Research in Action</a>
     <a href="#experience">Experience</a>
     <a href="#education">Education</a>
-    <a href="https://drive.google.com/file/d/1E7syGDGQqhgdTD8XOlQXxRlxQhxFG68R/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+    <a href="https://drive.google.com/file/d/1j5miXzB4jky7UFOgqyxlJLHKqyTEjI_r/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
   </div>
 </nav>
 
@@ -146,15 +145,16 @@
       <p>
         I am a Master's student in Computer Science at
         <a href="https://www.fullerton.edu/" target="_blank" rel="noopener noreferrer">California State University, Fullerton</a> (CSUF).
-        My research interests lie in Large Language Models (LLMs), Machine Learning for Scientific Experiments,
-        and Robotics &amp; Sensing. I'm particularly interested in developing intelligent systems that can learn
-        from feedback, interact with the physical world, and be evaluated for reliability.
+        I am interested in what happens when AI models meet real-world constraints, and in building intelligent
+        systems that can learn from feedback, interact with the physical world, and be evaluated for reliability.
+        My research so far spans LLM faithfulness evaluation, reinforcement learning for physical experiments,
+        and multimodal sensing. Before transitioning to computer science, I studied law and politics in Japan
+        and worked in Japanese–Korean translation and documentary research.
       </p>
       <p>
-        My research experience spans LLM faithfulness evaluation, reinforcement learning for closed-loop physical
-        experiments, and multimodal sensing for real-world applications. Before transitioning to computer science,
-        I studied law and politics in Japan and worked as a Japanese–Korean translator and documentary researcher.
-        ⛳ Golf used to be my favorite hobby, but somehow, exploring new research ideas has become my new favorite pastime.
+       A little more about me: I tend to get a little carried away with my hobbies. When I got into coffee, I ended up getting certifications in barista skills, pour-over coffee, and baking. When I got into golf, I was out on the course pretty much every week.
+       These days, research has somehow become my favorite hobby. I really enjoy working with different labs, learning things outside my own field, and figuring out how things work.
+      One thing that hasn't changed over the years is my love for anime. I'm pretty bad at starting new shows, though. Most of the time, I'd rather watch one of my favorites for the third or fourth time than start something new.
       </p>
       <p><b>I am applying to Ph.D. programs for Fall 2027.</b></p>
 
@@ -162,17 +162,16 @@
         <a href="mailto:pooloom069@csu.fullerton.edu">Email</a>
         <a href="https://scholar.google.com/citations?user=-IQJulYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
         <a href="https://github.com/pooloom69" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <!-- ✏️ 본인 LinkedIn 프로필 주소로 바꾸세요 -->
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://drive.google.com/file/d/1E7syGDGQqhgdTD8XOlQXxRlxQhxFG68R/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+        <a href="https://www.linkedin.com/in/solalhim/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://drive.google.com/file/d/1j5miXzB4jky7UFOgqyxlJLHKqyTEjI_r/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
       </div>
     </div>
 
-    <img class="photo" src="profile.JPG" alt="Sola Lhim"
+    <img class="photo" src="images/profile.JPG" alt="Sola Lhim"
          onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'photo placeholder',textContent:'SL'}))">
   </header>
 
-  <!-- ===== News ===== -->
+  <!-- News (숨김: 다시 보이게 하려면 이 줄과 아래 닫는 줄을 지우세요)
   <h2 id="news">News</h2>
   <ul class="news">
     <li><span class="date">2026</span><span>First-author paper accepted at the <b>IEEE Workshop on AI for HealthCare (AIHC 2026)</b>.</span></li>
@@ -180,26 +179,21 @@
     <li><span class="date">May 2026</span><span>Started RL-driven nanoparticle patterning research with Nabila Tanjeem at CSUF.</span></li>
     <li><span class="date">Aug 2025</span><span>Began the M.S. in Computer Science at Cal State Fullerton.</span></li>
   </ul>
+  -->
 
   <!-- ===== Publications ===== -->
   <h2 id="publications">Publications</h2>
 
   <!--
     ✏️ 논문 한 편 = <div class="pub"> 한 덩어리. 복사해서 추가하면 됩니다.
-    링크 줄(plinks)은 " / " 로 구분해서 필요한 만큼 추가:
-      <a href="...">paper</a> / <a href="...">pdf</a> / <a href="...">code</a> / <a href="...">slides</a>
+    제목에 링크를 걸려면:   <a class="title" href="주소" target="_blank" rel="noopener noreferrer">제목</a>
+    링크가 없으면:          <span class="title">제목</span>
   -->
   <div class="pub">
-    <img class="thumb" src="images/psh-demo.jpg" alt="Kitchen safety monitoring module" loading="lazy">
     <div class="info">
       <a class="title" href="https://ieeexplore.ieee.org/abstract/document/11676623" target="_blank" rel="noopener noreferrer">Affordable Edge RGB–IR Fusion for Kitchen Safety Monitoring in Permanent Supportive Housing</a>
       <div class="authors"><b>Sola Lhim</b>, K. George, T. Nobari, A. Panangadan</div>
       <div class="venue"><i>IEEE International Conference on Information Reuse and Integration (IRI), Workshop on AI for Healthcare</i> (<b>AIHC</b>), 2026</div>
-      <div class="plinks">
-        <a href="https://ieeexplore.ieee.org/abstract/document/11676623" target="_blank" rel="noopener noreferrer">paper</a> /
-        <!-- ✏️ FILE_ID 부분을 구글 드라이브 공유 링크로 교체 -->
-        <a href="https://drive.google.com/file/d/FILE_ID/view?usp=sharing" target="_blank" rel="noopener noreferrer">pdf</a>
-      </div>
       <p class="desc">A Raspberry Pi 5 module with RGB and thermal cameras and a fusion pipeline that raised cooking-state classification accuracy from 65% to 78%.</p>
     </div>
   </div>
@@ -207,18 +201,16 @@
   <h3>Submitted</h3>
 
   <div class="pub">
-    <img class="thumb" src="images/blossomRobot.JPG" alt="Blossom robot" loading="lazy">
     <div class="info">
-      <span class="title">Designing a Haptic-Guided Breathing System with Integrated ECG Sensing on the Blossom Robot</span>
+      <a class="title" href="https://drive.google.com/file/d/1Di7cN8GwH1sd7qzDLLOO6yxwc49-XK8W/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Designing a Haptic-Guided Breathing System with Integrated ECG Sensing on the Blossom Robot</a>
       <div class="authors">Co-author</div>
       <div class="venue">Submitted to <i>ACM/IEEE International Conference on Human-Robot Interaction</i> (<b>HRI</b>), 2027</div>
     </div>
   </div>
 
   <div class="pub">
-    <img class="thumb" src="images/colloidal-lab.jpg" alt="Optical setup for colloidal assembly" loading="lazy">
     <div class="info">
-      <span class="title">A Reinforcement Learning Framework for Self-Limiting Colloidal Self-Assembly</span>
+      <a class="title" href="https://drive.google.com/file/d/1ilIW2VgnyuJNmcAfGu8NW0AhhSg3Ggkz/view?usp=drive_link" target="_blank" rel="noopener noreferrer">A Reinforcement Learning Framework for Self-limiting Colloidal Self-assembly</a>
       <div class="authors">First author</div>
       <div class="venue">Abstract submitted to <i>APS Global Physics Summit</i>, 2027</div>
     </div>
@@ -227,10 +219,8 @@
   <h3>In Preparation</h3>
 
   <div class="pub">
-    <!-- ✏️ 그림이 생기면 이 div를 <img class="thumb" src="images/파일명.jpg" alt="..."> 로 교체 -->
-    <div class="thumb placeholder">LLM Autoformalization</div>
     <div class="info">
-      <span class="title">Proof-Step-Level Faithfulness Evaluation for LLM Autoformalization</span>
+      <a class="title" href="https://drive.google.com/file/d/17-YSltXFIDW6SOY9NaZZ693rC-Rw-z4j/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Span-grounded Faithfulness Evaluation and Repair for Proof Autoformalization</a>
       <div class="authors">First author</div>
       <div class="venue"><i>Manuscript in preparation</i> (preprint planned)</div>
       <p class="desc">LLM formalizers silently repair flawed informal proofs, so kernel acceptance says nothing about faithfulness. An edit-blind judge detects 36.8–46.7% of these cases at a 3.5% false-positive rate.</p>
@@ -238,35 +228,11 @@
   </div>
 
   <div class="pub">
-    <div class="thumb placeholder">Colloidal Assembly</div>
     <div class="info">
-      <span class="title">Closed-Loop Reinforcement Learning for Light-Driven Colloidal Assembly</span>
+      <span class="title">Light-Programmable Colloidal Assembly: Shaping, Reconfiguring, and Training</span>
       <div class="authors">Co-author</div>
       <div class="venue"><i>Manuscript in preparation</i></div>
       <p class="desc">A real-time closed-loop control system linking software and optical hardware, using RL to optimize light-exposure patterns for target nanoscale particle formation.</p>
-    </div>
-  </div>
-
-  <!-- ===== Research in Action ===== -->
-  <h2 id="gallery">Research in Action</h2>
-  <p class="note">A glimpse into my research, experiments, and experiences beyond the code.</p>
-
-  <div class="works">
-    <div class="work">
-      <img class="thumb" src="images/psh-demo.jpg" alt="Smart Cooking Assistant demonstration at a supportive housing site" loading="lazy">
-      <div class="cap"><b>On-Site Research Demo</b>Smart Cooking Assistant · Santa Ana, CA <span>· Sep 2026</span></div>
-    </div>
-    <div class="work">
-      <img class="thumb" src="images/olli-talk.jpg" alt="Invited talk on artificial intelligence at CSUF OLLI" loading="lazy">
-      <div class="cap"><b>Invited Talk at CSUF</b>AI Basics for the Curious · OLLI <span>· Apr 2026</span></div>
-    </div>
-    <div class="work">
-      <img class="thumb" src="images/colloidal-lab.jpg" alt="Optical experimental setup for colloidal assembly" loading="lazy">
-      <div class="cap"><b>Inside the Research Lab</b>Closed-Loop Colloidal Assembly · CSUF</div>
-    </div>
-    <div class="work">
-      <img class="thumb" src="images/blossomRobot.JPG" alt="Blossom robot used in a human-robot interaction study" loading="lazy">
-      <div class="cap"><b>Human–Robot Interaction</b>Blossom Robot Study · USC Interaction Lab</div>
     </div>
   </div>
 
@@ -278,17 +244,51 @@
     <li>
       <div class="head"><span class="org">University of California, Riverside</span><span class="when">May 2026 – Present</span></div>
       <div class="role">Research Intern, with Zhouxing Shi</div>
-      <p class="what">Found that LLM formalizers silently repair flawed informal proofs, so kernel acceptance says nothing about faithfulness; built an edit-blind judge detecting 36.8–46.7% of these cases at a 3.5% false-positive rate.</p>
+      <p class="what">With Professor Zhouxing Shi at UC Riverside, I study how large language models can pass strict Lean 4 kernel checks during proof autoformalization by altering flawed reasoning from the original informal proof. Because reasoning errors across proof steps are often too tangled for fixed error categories, I built a span-grounded judge that directly compares each informal step against its formal code to guide repairs. To test whether the judge measures true faithfulness rather than compilation success, I evaluated it using deliberately injected math errors so that a faithful system passes valid proofs while ensuring broken steps are rightly rejected by the kernel. Compared to baseline judges, this approach substantially improved reasoning preservation without letting models rewrite errors just to pass verification.</p>
     </li>
     <li>
       <div class="head"><span class="org">California State University, Fullerton</span><span class="when">May 2026 – Present</span></div>
       <div class="role">Research Assistant, with Nabila Tanjeem</div>
-      <p class="what">Built a real-time closed-loop control system linking software and optical hardware, and use RL to optimize light-exposure patterns for target nanoscale particle formation.</p>
+      <div class="pics">
+        <figure>
+          <img src="images/colloidal-lab.jpg" alt="Optical experimental setup for colloidal assembly" loading="lazy">
+          <figcaption><b>Inside the Research Lab</b>Closed-Loop Colloidal Assembly · CSUF</figcaption>
+        </figure>
+      </div>
+      <p class="what">In physical hardware, a learned controller only stays stable when its rewards and timing reflect the underlying physics. I built an autonomous colloidal self-assembly system that analyzes particle structures in real time and uses that feedback to guide the next action, linking digital micromirror device (DMD) light projection, microscope tracking, and a Q-learning controller in Python. Because continuous illumination causes extra particles to crowd into empty spaces and degrade the pattern, the controller must learn how to modulate light over time. By redesigning the reward function and action timing around actual physical clustering and relaxation dynamics, I improved structural fidelity by nearly 60% over continuous illumination, leading to an abstract submission to the 2027 APS Global Physics Summit. I am now extending this controller to transport assembled structures across the field of view without losing their shape.</p>
+    </li>
+    <li>
+      <div class="head"><span class="org">University of Southern California, Interaction Lab</span><span class="when">Jun 2026 – Sep 2026</span></div>
+      <div class="role">Research Assistant, supervised by Amy O'Connell (PI: Maja Matarić)</div>
+      <div class="pics">
+        <figure>
+          <img src="images/blossomRobot.JPG" alt="Blossom robot used in a human-robot interaction study" loading="lazy">
+          <figcaption><b>Human–Robot Interaction</b>Blossom Robot Study · USC Interaction Lab</figcaption>
+        </figure>
+        <figure>
+          <img src="images/blossom-robot.jpg" alt="Blossom robot platform" loading="lazy">
+        </figure>
+      </div>
+      <p class="what">At the USC Interaction Lab, I collaborated with Dr. Amy O'Connell and Professor Maja Matarić on a haptic-guided breathing study using the Blossom robot platform. The project investigated how physical, tactile cues from a socially assistive robot can guide users through paced breathing exercises in real time. Working on a physical human-robot interaction system highlighted how sensitive real-world performance is to timing, mechanical feedback, and individual user responses. The experience reinforced my focus on building interactive physical systems evaluated by how reliably they support users in practice rather than by isolated technical metrics.</p>
     </li>
     <li>
       <div class="head"><span class="org">California State University, Fullerton</span><span class="when">Aug 2025 – May 2026</span></div>
       <div class="role">Research Assistant, with Anand Panangadan</div>
-      <p class="what">Built a Raspberry Pi 5 module with RGB and thermal cameras and a fusion pipeline that raised cooking-state classification accuracy from 65% to 78%.</p>
+      <div class="pics">
+        <figure>
+          <img src="images/sensor.JPG" alt="Raspberry Pi 5 sensing module with RGB and thermal cameras" loading="lazy">
+          <figcaption><b>Sensing Module</b>Raspberry Pi 5 · RGB + Thermal Cameras</figcaption>
+        </figure>
+        <figure>
+          <img src="images/psh-demo.jpg" alt="Smart Cooking Assistant demonstration at a supportive housing site" loading="lazy">
+          <figcaption><b>On-Site Research Demo</b>Smart Cooking Assistant · Santa Ana, CA · Sep 2026</figcaption>
+        </figure>
+        <figure>
+          <img src="images/olli-talk.jpg" alt="Invited talk on artificial intelligence at CSUF OLLI" loading="lazy">
+          <figcaption><b>Invited Talk at CSUF</b>AI Basics for the Curious · OLLI · Apr 2026</figcaption>
+        </figure>
+      </div>
+      <p class="what">This project taught me that higher benchmark accuracy does not always mean a safer system in practice. I developed an affordable kitchen safety monitor on a Raspberry Pi 5 that fuses RGB and thermal cameras to handle changing lighting conditions. In our evaluations, early fusion increased classification accuracy from 65% with RGB alone to 78%, leading to a first-author paper at an IEEE workshop.</p>
     </li>
   </ul>
 
